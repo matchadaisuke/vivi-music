@@ -2,11 +2,12 @@ name: Sync upstream
 
 on:
   schedule:
-    - cron: "17 18 * * *"
+    - cron: '17 18 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: sync-upstream
@@ -19,29 +20,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Merge upstream, keeping fork Japanese resources
+      - name: Sync latest upstream release tag and trigger release build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git remote add upstream https://github.com/vivizzz007/vivi-music.git
-          git fetch upstream main
-          if git merge-base --is-ancestor upstream/main HEAD; then
-            echo "Already up to date with upstream."
+          git remote add upstream https://github.com/vivizzz007/vivi-music.git || git remote set-url upstream https://github.com/vivizzz007/vivi-music.git
+          LATEST_TAG="$(git ls-remote --tags upstream 'refs/tags/v[0-9]*' | awk '{print $2}' | sed 's|refs/tags/||; s|\^{}$||' | sort -Vu | tail -n 1)"
+          echo "Latest upstream tag: $LATEST_TAG"
+          if [ -z "$LATEST_TAG" ]; then
+            echo "No upstream release tag found; nothing to do."
+            exit 0
+          fi
+          if git ls-remote --tags origin "refs/tags/ja-${LATEST_TAG}-*" | grep -q .; then
+            echo "Japanese release for $LATEST_TAG already exists; nothing to do."
             exit 0
           fi
           PRE="$(git rev-parse HEAD)"
-          git merge --no-commit -X ours upstream/main || true
-          # Resolve any remaining conflicts in favour of the fork.
-          git diff --name-only --diff-filter=U -z | xargs -0 -r git checkout --ours --
-          # Japanese resources always come from the fork.
-          rm -rf app/src/main/res/values-ja
-          git checkout "$PRE" -- app/src/main/res/values-ja/
-          # GITHUB_TOKEN cannot push workflow changes, so keep fork workflows.
-          rm -rf .github/workflows
-          git checkout "$PRE" -- .github/workflows/
+          git fetch upstream "refs/tags/${LATEST_TAG}:refs/tags/upstream-${LATEST_TAG}"
+          git merge -X ours --no-edit "upstream-${LATEST_TAG}" || true
+          if git ls-files -u | grep -q .; then
+            git checkout --ours -- .
+            git add -A
+          fi
+          git checkout "$PRE" -- app/src/main/res/values-ja .github/workflows || true
+          if ! grep -q "Personal fork with optimized Japanese localization" README.md; then
+            { echo '> **Personal fork with optimized Japanese localization.** This fork of [vivizzz007/vivi-music](https://github.com/vivizzz007/vivi-music) contains Japanese resources (`values-ja`) optimized to match YouTube Music'\''s Japanese terminology, plus workflows that sync upstream release tags and publish signed APKs. Upstream repository: https://github.com/vivizzz007/vivi-music'; echo; cat README.md; } > README.tmp
+            mv README.tmp README.md
+          fi
           git add -A
-          git commit --no-edit -m "chore: sync upstream, keep fork Japanese resources" || git commit -m "chore: sync upstream, keep fork Japanese resources"
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "No file changes after merging $LATEST_TAG."
+          else
+            git commit -m "Sync upstream $LATEST_TAG"
+            git push origin HEAD:main
+          fi
+          gh workflow run build-ja-release.yml --ref main
+          echo "Triggered Japanese release build for $LATEST_TAG."
