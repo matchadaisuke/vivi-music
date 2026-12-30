@@ -1,0 +1,68 @@
+name: Build Japanese Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ja-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set Up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Restore signing keystore
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          mkdir -p ~/.android
+          echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+
+      - name: Build release APKs (debug-signed, personal fork)
+        run: |
+          ./gradlew assembleUniversalFossRelease assembleUniversalGmsRelease --no-configuration-cache --console=plain --warning-mode summary -x lint
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="$(grep -oE 'versionName = betaVersionName \?: "[^"]+"' app/build.gradle.kts | grep -oE '"[^"]+"' | tr -d '"')"
+          STAMP="$(TZ=Asia/Tokyo date +%Y%m%d-%H%M)"
+          TAG="ja-v${VERSION}-${STAMP}"
+          mkdir -p release_assets
+          cp app/build/outputs/apk/universalFoss/release/*.apk "release_assets/vivi-music-ja-v${VERSION}-${STAMP}-foss.apk"
+          cp app/build/outputs/apk/universalGms/release/*.apk "release_assets/vivi-music-ja-v${VERSION}-${STAMP}-gms.apk"
+          ls -lh release_assets
+          {
+            echo "Personal fork build with optimized Japanese localization (values-ja). Signed with the fork signing key; cannot update over the upstream signed build."
+            echo
+            echo "Upstream release: https://github.com/vivizzz007/vivi-music/releases/tag/v${VERSION}"
+            echo
+            echo "---"
+            echo
+            gh release view "v${VERSION}" --repo vivizzz007/vivi-music --json body --jq .body || echo "(upstream release notes unavailable)"
+          } > release_notes.md
+          gh release create "$TAG" release_assets/*.apk \
+            --title "VIVI Music Japanese v${VERSION} (${STAMP}, personal fork)" \
+            --notes-file release_notes.md
+          echo "Released $TAG"
