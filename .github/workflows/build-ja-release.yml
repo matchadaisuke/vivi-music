@@ -16,6 +16,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Count untranslated strings
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET, os
+          total_missing = 0
+          lines = []
+          for fn in ["strings.xml", "updater_strings.xml", "vivi_strings.xml"]:
+              en = {e.get("name") for e in ET.parse(f"app/src/main/res/values/{fn}").getroot()}
+              try:
+                  ja = {e.get("name") for e in ET.parse(f"app/src/main/res/values-ja/{fn}").getroot()}
+              except FileNotFoundError:
+                  ja = set()
+              missing = len(en - ja)
+              total_missing += missing
+              lines.append(f"- {fn}: {missing} untranslated")
+          summary = "\n".join(["## Untranslated strings (English fallback)", f"Total: {total_missing}"] + lines)
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(summary + "\n")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"UNTRANSLATED_COUNT={total_missing}\n")
+          PY
+
       - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
@@ -55,6 +78,7 @@ jobs:
           ls -lh release_assets
           {
             echo "Personal fork build with optimized Japanese localization (values-ja). Signed with the fork signing key; cannot update over the upstream signed build."
+            echo "Untranslated strings: ${UNTRANSLATED_COUNT:-unknown} (shown in English fallback)"
             echo
             echo "Upstream release: https://github.com/vivizzz007/vivi-music/releases/tag/v${VERSION}"
             echo
