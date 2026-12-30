@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+<!-- Upstream InnerTune strings -->
+<!-- Do not add new features here -->
+<!-- Try to re-use strings here, but be careful on its usage e.g. verb vs noun -->
+<!-- "InnerTune" is replaced with "vivimusic" -->
+<!-- Translators: Do not modify this file for translations, use InnerTune's Weblate instead. -->
+
 <resources>
     <!-- Bottom navigation -->
     <string name="home">ホーム</string>
@@ -7,25 +13,25 @@
     <string name="songs">曲</string>
     <string name="artists">アーティスト</string>
     <string name="albums">アルバム</string>
-    <string name="playlists">再生リスト</string>
+    <string name="playlists">プレイリスト</string>
 
     <!-- Top bar -->
     <plurals name="n_selected">
-        <item quantity="other">%d 個を選択済み</item>
+        <item quantity="other">%d件を選択中</item>
     </plurals>
 
     <!-- Home -->
-    <string name="history">履歴</string>
+    <string name="history">再生履歴</string>
     <string name="stats">統計</string>
     <string name="mood_and_genres">ムードとジャンル</string>
     <string name="account">アカウント</string>
-    <string name="quick_picks">おすすめ</string>
-    <string name="quick_picks_empty">何曲か再生するとおすすめを生成します</string>
-    <string name="forgotten_favorites">最近聞いていないお気に入り</string>
+    <string name="quick_picks">クイックピック</string>
+    <string name="quick_picks_empty">曲を聴くとクイックピックが生成されます</string>
+    <string name="forgotten_favorites">最近聴いていないお気に入り</string>
     <string name="keep_listening">もう一度聴く</string>
-    <string name="your_youtube_playlists">あなたのYouTubeの再生リスト</string>
+    <string name="your_youtube_playlists">YouTubeのプレイリスト</string>
     <string name="similar_to">似ているかも</string>
-    <string name="new_release_albums">新作アルバム</string>
+    <string name="new_release_albums">ニューリリースのアルバム</string>
 
     <!-- History -->
     <string name="today">今日</string>
@@ -40,42 +46,46 @@
 
     <!-- Search -->
     <string name="search">検索</string>
-    <string name="search_yt_music">YouTube Music を検索…</string>
+    <string name="search_yt_music">YouTube Musicを検索…</string>
     <string name="search_library">ライブラリを検索…</string>
+    <string name="search_albums">アルバムを検索…</string>
+    <string name="search_playlists">プレイリストを検索…</string>
     <string name="filter_library">ライブラリ</string>
-    <string name="filter_liked">いいね済み</string>
+    <string name="all">すべて</string>
+    <string name="filter_liked">高評価</string>
     <string name="filter_downloaded">ダウンロード済み</string>
     <string name="filter_all">すべて</string>
     <string name="filter_songs">曲</string>
     <string name="filter_videos">動画</string>
     <string name="filter_albums">アルバム</string>
     <string name="filter_artists">アーティスト</string>
-    <string name="filter_playlists">再生リスト</string>
-    <string name="filter_community_playlists">コミュニティの再生リスト</string>
-    <string name="filter_featured_playlists">おすすめの再生リスト</string>
+    <string name="filter_playlists">プレイリスト</string>
+    <string name="filter_community_playlists">コミュニティのプレイリスト</string>
+    <string name="filter_featured_playlists">おすすめのプレイリスト</string>
     <string name="filter_bookmarked">ブックマーク済み</string>
     <string name="no_results_found">見つかりませんでした</string>
 
     <!-- Library -->
-    <string name="library_song_empty">曲のライブラリはここに表示されます</string>
-    <string name="library_artist_empty">アーティストのライブラリはここに表示されます</string>
-    <string name="library_album_empty">アルバムのライブラリはここに表示されます</string>
-    <string name="library_playlist_empty">あなたの再生リストはここに表示されます</string>
+    <string name="library_song_empty">ライブラリの曲がここに表示されます</string>
+    <string name="library_artist_empty">ライブラリのアーティストがここに表示されます</string>
+    <string name="library_album_empty">ライブラリのアルバムがここに表示されます</string>
+    <string name="library_playlist_empty">プレイリストがここに表示されます</string>
 
     <!-- Artist screen -->
     <string name="from_your_library">ライブラリから</string>
 
     <!-- Album screen -->
+    <string name="album_label">アルバム</string>
     <string name="other_versions">別のバージョン</string>
-    <string name="album_description_placeholder">これはアルバムのプレースホルダー説明文です。以下のトラックをお楽しみください！</string>
+    <string name="album_description_placeholder">これはアルバム説明のプレースホルダーです。以下の曲をお楽しみください！</string>
 
     <!-- Playlist -->
-    <string name="liked_songs">いいねした曲</string>
-    <string name="downloaded_songs">ダウンロードした曲</string>
-    <string name="playlist_is_empty">再生リストが空です</string>
-    <string name="remove_download_playlist_confirm">再生リスト「%s」のすべてのダウンロードを削除しますか？</string>
-    <string name="delete_playlist_confirm">｢%s｣の再生リストを削除してもよろしいですか？</string>
-    <string name="you_might_also_like">関連する再生リスト</string>
+    <string name="liked_songs">高く評価した曲</string>
+    <string name="downloaded_songs">ダウンロード済みの曲</string>
+    <string name="playlist_is_empty">プレイリストは空です</string>
+    <string name="remove_download_playlist_confirm">プレイリスト「%s」の曲のダウンロードをすべて削除しますか？</string>
+    <string name="delete_playlist_confirm">プレイリスト「%s」を削除しますか？</string>
+    <string name="you_might_also_like">関連するプレイリスト</string>
 
     <!-- Button -->
     <string name="retry">再試行</string>
@@ -88,52 +98,56 @@
     <!-- Menu -->
     <string name="details">詳細</string>
     <string name="edit">編集</string>
-    <string name="start_radio">ラジオを再生</string>
+    <string name="start_radio">ラジオを開始</string>
+    <string name="apple_mini_player_design">Apple風ミニプレーヤー</string>
+    <string name="classic_mini_player">クラシックなミニプレーヤー</string>
     <string name="play">再生</string>
     <string name="pause">一時停止</string>
-    <string name="play_next">次に再生</string>
+    <string name="play_next">次の曲として再生</string>
     <string name="add_to_queue">キューに追加</string>
     <string name="add_to_library">ライブラリに追加</string>
-    <string name="add_all_to_library">すべてライブラリに追加</string>
+    <string name="add_all_to_library">すべてをライブラリに追加</string>
     <string name="remove_from_library">ライブラリから削除</string>
-    <string name="remove_all_from_library">すべてライブラリから削除</string>
+    <string name="remove_all_from_library">すべてをライブラリから削除</string>
     <string name="action_download">ダウンロード</string>
     <string name="downloading">ダウンロード中</string>
     <string name="saving">保存中</string>
     <string name="saved">保存済み</string>
     <string name="remove_download">ダウンロードを削除</string>
-    <string name="import_playlist">再生リストをインポート</string>
-    <string name="add_to_playlist">再生リストに追加</string>
+    <string name="import_playlist">プレイリストをインポート</string>
+    <string name="add_to_playlist">プレイリストに追加</string>
     <string name="start_an_radio">ラジオ</string>
     <string name="add_to_an_playlist">追加</string>
     <string name="view_artist">アーティストを表示</string>
     <string name="view_album">アルバムを表示</string>
     <string name="refetch">再取得</string>
     <string name="share">共有</string>
+    <string name="more_options">その他のオプション</string>
     <string name="more_label">もっと見る</string>
-    <string name="releases_for_you">あなたへのおすすめリリース</string>
+    <string name="releases_for_you">おすすめのリリース</string>
     <string name="delete">削除</string>
-    <string name="remove_from_history">履歴から削除</string>
-    <string name="remove_from_playlist">再生リストから削除</string>
+    <string name="remove_from_history">再生履歴から削除</string>
+    <string name="remove_from_playlist">プレイリストから削除</string>
     <string name="remove_from_queue">キューから削除</string>
     <string name="search_online">オンラインで検索</string>
+    <string name="search_listen_history">続きを聴く</string>
     <string name="action_sync">同期</string>
     <string name="advanced">高度な設定</string>
-    <string name="tempo_and_pitch">速度とピッチ</string>
+    <string name="tempo_and_pitch">テンポとピッチ</string>
 
     <!-- Sort menu -->
     <string name="sort_by_create_date">追加日時</string>
-    <string name="sort_by_name">曲名</string>
+    <string name="sort_by_name">名前</string>
     <string name="sort_by_artist">アーティスト</string>
     <string name="sort_by_year">リリース年</string>
     <string name="sort_by_song_count">曲数</string>
     <string name="sort_by_length">長さ</string>
     <string name="sort_by_play_time">再生時間</string>
-    <string name="sort_by_custom">カスタム</string>
+    <string name="sort_by_custom">カスタム順</string>
 
     <!-- Dialog -->
-    <string name="media_id">メディア ID</string>
-    <string name="mime_type">MIME タイプ</string>
+    <string name="media_id">メディアID</string>
+    <string name="mime_type">MIMEタイプ</string>
     <string name="codecs">コーデック</string>
     <string name="bitrate">ビットレート</string>
     <string name="sample_rate">サンプルレート</string>
@@ -141,27 +155,27 @@
     <string name="volume">音量</string>
     <string name="file_size">ファイルサイズ</string>
     <string name="unknown">不明</string>
-    <string name="copied">クリップボードにコピー</string>
+    <string name="copied">クリップボードにコピーしました</string>
 
     <string name="edit_lyrics">歌詞を編集</string>
     <string name="search_lyrics">歌詞を検索</string>
     <string name="lyrics_swipe_to_change_song">スワイプして曲を変更</string>
-    <string name="lyrics_swipe_to_change_song_desc">フルスクリーン歌詞画面で下部のミニプレーヤーを左右にスワイプして曲を変更します</string>
-    <string name="lyrics_thumbnail_play_pause">サムネイルに再生/一時停止を表示</string>
-    <string name="lyrics_thumbnail_play_pause_desc">フルスクリーン歌詞画面で下部のサムネイルをタップして再生/一時停止します</string>
+    <string name="lyrics_swipe_to_change_song_desc">全画面の歌詞画面で、アーティスト名と曲名の部分を左右にスワイプして曲を切り替えます</string>
+    <string name="lyrics_thumbnail_play_pause">サムネイルに再生／一時停止を表示</string>
+    <string name="lyrics_thumbnail_play_pause_desc">全画面の歌詞画面で、曲のサムネイルに再生／一時停止ボタンを重ねて表示します</string>
 
     <string name="edit_song">曲を編集</string>
     <string name="song_title">曲名</string>
-    <string name="song_artists">曲のアーティスト</string>
+    <string name="song_artists">アーティスト</string>
     <string name="error_song_title_empty">曲名は空白にできません。</string>
     <string name="error_song_artist_empty">曲のアーティストは空白にできません。</string>
     <string name="save">保存</string>
 
-    <string name="choose_playlist">再生リストを選択</string>
-    <string name="edit_playlist">再生リストを編集</string>
-    <string name="create_playlist">再生リストを作成</string>
-    <string name="playlist_name">再生リストの名前</string>
-    <string name="error_playlist_name_empty">再生リストの名前は空白にできません。</string>
+    <string name="choose_playlist">プレイリストを選択</string>
+    <string name="edit_playlist">プレイリストを編集</string>
+    <string name="create_playlist">プレイリストを作成</string>
+    <string name="playlist_name">プレイリスト名</string>
+    <string name="error_playlist_name_empty">プレイリスト名は空白にできません。</string>
 
     <string name="edit_artist">アーティストを編集</string>
     <string name="artist_name">アーティスト名</string>
@@ -169,49 +183,41 @@
 
     <string name="duplicates">重複</string>
     <string name="skip_duplicates">重複をスキップ</string>
-    <string name="add_anyway">気にせず追加</string>
-    <string name="duplicates_description_single">曲はすでに再生リストにあります</string>
-    <string name="duplicates_description_multiple">%d の曲はすでに再生リストにあります</string>
+    <string name="add_anyway">そのまま追加</string>
+    <string name="duplicates_description_single">この曲はすでにプレイリストにあります</string>
+    <string name="duplicates_description_multiple">%d曲はすでにプレイリストにあります</string>
 
     <!-- Noun -->
     <plurals name="n_song">
-        <item quantity="one">%d 曲</item>
-        <item quantity="other">%d 曲</item>
+        <item quantity="other">%d曲</item>
     </plurals>
     <plurals name="n_artist">
-        <item quantity="one">%d 件のアーティスト</item>
-        <item quantity="other">%d 件のアーティスト</item>
+        <item quantity="other">%dアーティスト</item>
     </plurals>
     <plurals name="n_album">
-        <item quantity="one">%d 個のアルバム</item>
-        <item quantity="other">%d 個のアルバム</item>
+        <item quantity="other">%d枚のアルバム</item>
     </plurals>
     <plurals name="n_playlist">
-        <item quantity="one">%d 件の再生リスト</item>
-        <item quantity="other">%d 件の再生リスト</item>
+        <item quantity="other">%d件のプレイリスト</item>
     </plurals>
     <plurals name="n_week">
-        <item quantity="one">%d 週間</item>
-        <item quantity="other">%d 週間</item>
+        <item quantity="other">%d週間</item>
     </plurals>
     <plurals name="n_month">
-        <item quantity="one">%d か月</item>
-        <item quantity="other">%d か月</item>
+        <item quantity="other">%dか月</item>
     </plurals>
     <plurals name="n_year">
-        <item quantity="one">%d 年</item>
-        <item quantity="other">%d 年</item>
+        <item quantity="other">%d年</item>
     </plurals>
     <plurals name="n_apk_found">
         <item quantity="zero">APKが見つかりません</item>
-        <item quantity="one">%d 個のAPKが見つかりました</item>
-        <item quantity="other">%d 個のAPKが見つかりました</item>
+        <item quantity="other">%d件のAPKが見つかりました</item>
     </plurals>
 
     <!-- Snackbar -->
-    <string name="playlist_imported">再生リストをインポートしました</string>
-    <string name="removed_song_from_playlist">再生リストから「%s」を削除しました</string>
-    <string name="playlist_synced">再生リストが同期されました</string>
+    <string name="playlist_imported">プレイリストをインポートしました</string>
+    <string name="removed_song_from_playlist">プレイリストから「%s」を削除しました</string>
+    <string name="playlist_synced">プレイリストを同期しました</string>
     <string name="undo">元に戻す</string>
 
     <!-- Player -->
@@ -219,19 +225,18 @@
     <string name="sleep_timer">スリープタイマー</string>
     <string name="end_of_song">曲の終わり</string>
     <plurals name="minute">
-        <item quantity="one">1 分</item>
-        <item quantity="other">%d 分</item>
+        <item quantity="other">%d分</item>
     </plurals>
     <string name="error_no_stream">ストリームが利用できません</string>
     <string name="error_no_internet">ネットワーク接続がありません</string>
-    <string name="error_timeout">タイムアウトしました</string>
+    <string name="error_timeout">タイムアウト</string>
     <string name="error_unknown">不明なエラー</string>
 
     <!-- Player action -->
-    <string name="action_like">いいね</string>
-    <string name="action_like_all">すべていいね</string>
-    <string name="action_remove_like">いいねを削除</string>
-    <string name="action_remove_like_all">すべてのいいねを削除</string>
+    <string name="action_like">高評価</string>
+    <string name="action_like_all">すべてを高評価</string>
+    <string name="action_remove_like">高評価を取り消す</string>
+    <string name="action_remove_like_all">すべての高評価を取り消す</string>
     <string name="action_shuffle_on">シャッフル ON</string>
     <string name="action_shuffle_off">シャッフル OFF</string>
     <string name="repeat_mode_off">リピートモード OFF</string>
@@ -240,7 +245,7 @@
 
     <!-- Queue Title -->
     <string name="queue_all_songs">すべての曲</string>
-    <string name="queue_searched_songs">検索した曲</string>
+    <string name="queue_searched_songs">検索結果の曲</string>
 
     <!-- Notification name -->
     <string name="music_player">音楽プレーヤー</string>
@@ -253,28 +258,28 @@
     <string name="theme_colors">テーマと色</string>
     <string name="theme_mode">テーマモード</string>
     <string name="color_palette">カラーパレット</string>
-    <string name="use_system_colors">システムの色を使用する</string>
-    <string name="enable_dynamic_theme">ダイナミックテーマを有効化</string>
+    <string name="use_system_colors">システムの色を使用</string>
+    <string name="enable_dynamic_theme">ダイナミックテーマを有効にする</string>
     <string name="dark_theme">ダークテーマ</string>
     <string name="dark_theme_on">オン</string>
     <string name="dark_theme_off">オフ</string>
-    <string name="dark_theme_follow_system">システムに従う</string>
+    <string name="dark_theme_follow_system">システムに合わせる</string>
     <string name="pure_black">ピュアブラック</string>
     <string name="customize_navigation_tabs">ナビゲーションタブのカスタマイズ</string>
     <string name="player">プレーヤー</string>
-    <string name="player_text_alignment">プレーヤーの文字揃え</string>
-    <string name="lyrics_text_position">歌詞テキストの位置</string>
-    <string name="sided">端</string>
+    <string name="player_text_alignment">プレーヤーのテキスト配置</string>
+    <string name="lyrics_text_position">歌詞のテキスト位置</string>
+    <string name="sided">端寄せ</string>
     <string name="left">左</string>
     <string name="center">中央</string>
     <string name="right">右</string>
-    <string name="player_slider_style">プレーヤーのスライダーのスタイル</string>
-    <string name="default_">標準</string>
+    <string name="player_slider_style">プレーヤーのスライダースタイル</string>
+    <string name="default_">デフォルト</string>
     <string name="apple_music">Apple Music</string>
-    <string name="squiggly">くねくね</string>
+    <string name="squiggly">波線</string>
     <string name="misc">その他</string>
     <string name="default_open_tab">起動時に開くタブ</string>
-    <string name="grid_cell_size">格子のマス目の大きさ</string>
+    <string name="grid_cell_size">グリッドのセルサイズ</string>
     <string name="small">小</string>
     <string name="big">大</string>
 
@@ -282,90 +287,96 @@
     <string name="action_logout">ログアウト</string>
     <string name="action_login">ログイン</string>
     <string name="login">ログイン</string>
+    <string name="login_confirm">ログインを確認</string>
+    <string name="login_brand_account_hint">ブランドアカウントを使う場合は、上のアカウントメニューで切り替えてから、チェックマークをタップして確定してください。</string>
     <string name="show_audio_quality_badge">音質バッジを表示</string>
     <string name="not_logged_in">ログインしていません</string>
-    <string name="login_failed">ログイン失敗</string>
+    <string name="login_failed">ログインに失敗しました</string>
 
-    <string name="content_language">コンテンツの既定の言語</string>
-    <string name="content_country">コンテンツの既定の国</string>
+    <string name="content_language">コンテンツのデフォルト言語</string>
+    <string name="content_country">コンテンツのデフォルトの国</string>
     <string name="system_default">システムに従う</string>
-    <string name="enable_proxy">プロキシを有効化</string>
+    <string name="enable_proxy">プロキシを有効にする</string>
     <string name="proxy_type">プロキシの種類</string>
-    <string name="proxy_url">プロキシの URL</string>
+    <string name="proxy_url">プロキシURL</string>
     <string name="restart_to_take_effect">適用するには再起動してください</string>
 
-    <string name="player_and_audio">プレーヤーと音声</string>
+    <string name="player_and_audio">プレーヤーとオーディオ</string>
     <string name="audio_quality">音質</string>
-    <string name="network_ip_version">ネットワークIPバージョン</string>
+    <string name="network_ip_version">ネットワークのIPバージョン</string>
     <string name="ip_version_auto">自動</string>
     <string name="ip_version_ipv4">IPv4を強制</string>
     <string name="ip_version_ipv6">IPv6を強制</string>
     <string name="audio_quality_auto">自動</string>
     <string name="audio_quality_high">高</string>
     <string name="audio_quality_low">低</string>
-    <string name="queue">再生キュー</string>
-    <string name="persistent_queue">再生キューを保持</string>
-    <string name="persistent_queue_desc">アプリ起動時に前回のキューを復元</string>
+    <string name="queue">キュー</string>
+    <string name="playing_from">再生元</string>
+    <string name="persistent_queue">キューを保持</string>
+    <string name="persistent_queue_desc">アプリの起動時に前回のキューを復元します</string>
     <string name="auto_load_more">追加の曲を自動で読み込む</string>
-    <string name="auto_load_more_desc">キューの最後まで再生した時、可能なら自動で曲を追加</string>
+    <string name="auto_load_more_desc">キューの最後まで再生したら、可能な場合は曲を自動で追加します</string>
     <string name="skip_silence">無音部分をスキップ</string>
-    <string name="audio_normalization">音声の正規化</string>
-    <string name="auto_skip_next_on_error">エラー発生時に自動で次の曲を再生</string>
-    <string name="auto_skip_next_on_error_desc">継続的な再生体験を維持します</string>
+    <string name="audio_normalization">音量の正規化</string>
+    <string name="auto_skip_next_on_error">エラー発生時に自動で次の曲にスキップ</string>
+    <string name="auto_skip_next_on_error_desc">途切れずに再生を続けられるようにします</string>
     <string name="stop_music_on_task_clear">タスクを削除したら音楽を停止</string>
     <string name="equalizer">イコライザー</string>
 
-    <string name="storage">保存領域</string>
+    <string name="storage">ストレージ</string>
     <string name="cache">キャッシュ</string>
     <string name="image_cache">画像のキャッシュ</string>
     <string name="song_cache">曲のキャッシュ</string>
-    <string name="max_cache_size">最大キャッシュサイズ</string>
+    <string name="max_cache_size">キャッシュの最大サイズ</string>
     <string name="unlimited">無制限</string>
-    <string name="clear_all_downloads">すべてのダウンロードを消去</string>
-    <string name="max_image_cache_size">画像の最大キャッシュサイズ</string>
-    <string name="clear_image_cache">画像のキャッシュを消去</string>
-    <string name="max_song_cache_size">曲の最大キャッシュサイズ</string>
-    <string name="clear_song_cache">曲のキャッシュを消去</string>
-    <string name="size_used">%s 使用中</string>
+    <string name="clear_all_downloads">すべてのダウンロードを削除</string>
+    <string name="max_image_cache_size">画像キャッシュの最大サイズ</string>
+    <string name="clear_image_cache">画像キャッシュを消去</string>
+    <string name="max_song_cache_size">曲キャッシュの最大サイズ</string>
+    <string name="clear_song_cache">曲キャッシュを消去</string>
+    <string name="size_used">%s使用中</string>
 
-    <string name="clear_downloaded_updates">ダウンロードしたアップデートを消去</string>
-    <string name="clear_downloaded_updates_desc">ダウンロードしたAPKファイルを削除して空き容量を増やします</string>
+    <string name="clear_downloaded_updates">ダウンロード済みのアップデートを削除</string>
+    <string name="clear_downloaded_updates_desc">ダウンロードしたAPKファイルを削除します</string>
 
     <string name="privacy">プライバシー</string>
     <string name="listen_history">再生履歴</string>
-    <string name="pause_listen_history">再生履歴を一時停止</string>
+    <string name="pause_listen_history">再生履歴の記録を一時停止</string>
     <string name="clear_listen_history">再生履歴を消去</string>
     <string name="clear_listen_history_confirm">すべての再生履歴を消去しますか？</string>
     <string name="search_history">検索履歴</string>
     <string name="pause_search_history">検索履歴の記録を一時停止</string>
     <string name="clear_search_history">検索履歴を消去</string>
     <string name="clear_search_history_confirm">すべての検索履歴を消去しますか？</string>
-    <string name="use_login_for_browse">ブラウズにログイン情報を使用</string>
-    <string name="use_login_for_browse_desc">ログインアカウントに基づいてコンテンツを表示します（例: Premium限定アルバムの表示など）</string>
-    <string name="disable_screenshot">スクリーンショットの無効化</string>
-    <string name="disable_screenshot_desc">スクリーンショットと最近使用したアプリの表示を無効にします。</string>
-    <string name="enable_lrclib">歌詞の提供元 LrcLib を使用</string>
-    <string name="enable_kugou">歌詞の提供元 KuGou を使用</string>
-    <string name="hide_explicit">露骨な内容のコンテンツを非表示</string>
+    <string name="use_login_for_browse">コンテンツの閲覧にログイン情報を使用</string>
+    <string name="use_login_for_browse_desc">表示されるコンテンツに影響する場合があります。たとえば、Premiumアカウントでログインしている場合はPremium限定のアルバムが表示されます</string>
+    <string name="disable_screenshot">スクリーンショットを無効にする</string>
+    <string name="disable_screenshot_desc">この設定をオンにすると、スクリーンショットと、最近使用したアプリでのアプリの表示が無効になります。</string>
+    <string name="enable_lrclib">LrcLib（歌詞の提供元）を有効にする</string>
+    <string name="enable_lrcred">lrc.red（歌詞の提供元）を有効にする</string>
+    <string name="enable_lrcred_desc">lrc.redから検索結果とApple MusicのTTMLタイミングを取得します</string>
+    <string name="enable_kugou">KuGou（歌詞の提供元）を有効にする</string>
+    <string name="hide_explicit">露骨な表現を含むコンテンツを非表示</string>
 
     <string name="backup_restore">バックアップと復元</string>
     <string name="action_backup">バックアップ</string>
     <string name="action_restore">復元</string>
-    <string name="imported_playlist">インポートした再生リスト</string>
-    <string name="backup_create_success">バックアップの作成に成功しました</string>
+    <string name="imported_playlist">インポートしたプレイリスト</string>
+    <string name="backup_create_success">バックアップを作成しました</string>
     <string name="backup_create_failed">バックアップを作成できませんでした</string>
     <string name="restore_failed">バックアップの復元に失敗しました</string>
 
-    <string name="discord_integration">Discord 統合</string>
-    <string name="discord_information">vivimusic は KizzyRPC ライブラリを使い、Discord アカウントのステータスを設定します。これは Discord ゲートウェイ接続を使うので、Discord の利用規約に違反する可能性があります。しかし、この理由でユーザーのアカウントが停止された例は確認されていません。自己責任でご利用ください。\n\nvivimusic はトークンを抽出するだけです。それ以外はすべて端末内に保存されます。</string>
-    <string name="dismiss">非表示</string>
+    <string name="discord_integration">Discord</string>
+    <string name="discord_information">vivimusicはKizzyRPCライブラリを使ってDiscordアカウントのステータスを設定します。これにはDiscordゲートウェイ接続の使用が含まれ、Discordの利用規約違反とみなされる可能性があります。ただし、この理由でユーザーアカウントが停止された事例は確認されていません。自己責任でご利用ください。\n\nvivimusicはトークンのみを抽出し、それ以外はすべて端末内に保存されます。</string>
+    <string name="dismiss">閉じる</string>
     <string name="options">オプション</string>
     <string name="preview">プレビュー</string>
-    <string name="enable_discord_rpc">リッチプレゼンスを使用</string>
+    <string name="enable_discord_rpc">リッチプレゼンスを有効にする</string>
 
+    <string name="about">このアプリについて</string>
     <string name="app_version">アプリのバージョン</string>
 
-    <string name="new_version_available">最新版あり</string>
+    <string name="new_version_available">新しいバージョンがあります</string>
     <string name="translation_models">翻訳モデル</string>
     <string name="clear_translation_models">翻訳モデルを消去</string>
     <string name="bluetooth_permission_required">オーディオ機器を検出するにはBluetoothの権限が必要です。</string>
@@ -380,34 +391,34 @@
     <string name="audio_devices">オーディオ機器</string>
     <string name="bluetooth_headphones">Bluetoothヘッドホン</string>
     <string name="license">GNU General Public License v3.0</string>
-    <string name="standard_lyrics_blur">標準の歌詞ぼかし</string>
-    <string name="listen_together_smart_resync">スマートネットワーク再同期</string>
-    <string name="listen_together_smart_resync_desc">接続が切断された後、ホストに自動的に追いつきます</string>
+    <string name="standard_lyrics_blur">歌詞の標準ぼかし</string>
+    <string name="listen_together_smart_resync">ネットワークのスマート再同期</string>
+    <string name="listen_together_smart_resync_desc">接続が切れた後、ホストの再生位置に自動で追いつきます</string>
 
     <!-- JioSaavn Streaming -->
-    <string name="enable_saavn_streaming">JioSaavn ストリーミングを有効化</string>
+    <string name="enable_saavn_streaming">JioSaavnストリーミングを有効にする</string>
     <string name="enable_saavn_streaming_desc">YouTube Musicの代わりにJioSaavnからストリーミングします（利用できない場合はYouTube Musicに切り替わります）</string>
-    <string name="saavn_audio_quality">JioSaavn の音質</string>
-    <string name="retry_stream">ストリームを再試行</string>
-    <string name="retry_stream_desc_saavn">JioSaavnから320 kbpsで再取得</string>
-    <string name="retry_stream_desc_yt">YouTube Musicから再取得</string>
+    <string name="saavn_audio_quality">JioSaavnの音質</string>
+    <string name="retry_stream">ストリーミングを再試行</string>
+    <string name="retry_stream_desc_saavn">JioSaavnから320 kbpsで再取得します</string>
+    <string name="retry_stream_desc_yt">YouTube Musicから再取得します</string>
 
     <!-- Dynamic Search Prompts -->
     <string name="search_prompt_whats_on_mind">今、どんな気分ですか？</string>
     <string name="search_prompt_todays_pick">今日のおすすめは？</string>
-    <string name="search_prompt_trending">トレンドのヒット曲を検索…</string>
+    <string name="search_prompt_trending">急上昇のヒット曲を検索…</string>
     <string name="search_prompt_vibe">気分に合わせて検索…</string>
     <string name="search_prompt_songs_artists">曲、アーティスト、アルバムを検索…</string>
     <string name="search_prompt_template_song">「%s」を検索…</string>
     <string name="search_prompt_template_song_try">「%s」を検索してみる…</string>
     <string name="search_prompt_template_artist">アーティスト「%s」を検索…</string>
-    <string name="enable_settings_popup">設定ポップアップを有効化</string>
+    <string name="enable_settings_popup">設定ポップアップを有効にする</string>
     <string name="enable_settings_popup_desc">設定ボタンをタップしたときに直接設定を開くのではなく、クイック設定ポップアップを表示します</string>
 
     <!-- Automatic Backup -->
     <string name="automatic_backup">自動バックアップ</string>
     <string name="automatic_backup_desc">データ損失を防ぐために、設定とデータベースの自動バックアップを設定します。</string>
-    <string name="enable_automatic_backup">自動バックアップを有効化</string>
+    <string name="enable_automatic_backup">自動バックアップを有効にする</string>
     <string name="weekly_backup">毎週のバックアップ</string>
     <string name="weekly_backup_desc">毎週バックグラウンドでデータを自動的にバックアップします。</string>
     <string name="backup_before_update">アップデート前にバックアップ</string>
@@ -423,4 +434,23 @@
     <string name="last_backed_up">最終バックアップ: %s</string>
     <string name="never_backed_up">なし</string>
     <string name="autobackup_settings">自動バックアップ設定</string>
+    <string name="new_release_notifications">ニューリリースの通知</string>
+    <string name="new_release_notifications_subtitle">ブックマークしたアーティストが新しい曲やアルバムをリリースしたら通知します（ベータ版）</string>
+    <string name="new_release_channel_name">ニューリリース</string>
+    <string name="new_release_channel_desc">ブックマークしたアーティストのニューリリースに関する通知</string>
+    <string name="new_release_notifications_info">一部の端末（Samsung、Xiaomiなど）では、バッテリーの最適化によりバックグラウンド通知が遅れたりブロックされたりする場合があります。通知を確実に受け取るには、端末の設定でVivi Musicのバッテリー使用量を「制限なし」に設定してください。</string>
+    <string name="taste_based_release_notifications">好みに合わせたニューリリース通知</string>
+    <string name="taste_based_release_notifications_subtitle">よく聴くアーティストが新しい曲やアルバムをリリースしたら通知します</string>
+
+    <!-- Library Toggle -->
+    <string name="switch_to_grid_view">グリッド表示に切り替え</string>
+    <string name="switch_to_list_view">リスト表示に切り替え</string>
+
+    <!-- Force Library Sync -->
+    <string name="library_force_sync">ライブラリを今すぐ同期</string>
+    <string name="library_syncing">ライブラリを同期中…</string>
+    <string name="library_sync_done">ライブラリを同期しました</string>
+    <string name="library_sync_error">同期に失敗しました。タップして再試行</string>
+    <string name="listening_summary">再生のまとめ</string>
+    <string name="setting_listening_summary_desc">毎日の再生傾向と過去の再生分析を確認できます。</string>
 </resources>
