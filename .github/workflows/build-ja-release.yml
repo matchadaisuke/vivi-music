@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: build-ja-release
@@ -35,9 +36,26 @@ jobs:
           print(summary)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
               f.write(summary + "\n")
+          with open("untranslated.md", "w") as f:
+              f.write(summary + "\n")
           with open(os.environ["GITHUB_ENV"], "a") as f:
               f.write(f"UNTRANSLATED_COUNT={total_missing}\n")
           PY
+
+      - name: Record untranslated strings in an issue
+        if: env.UNTRANSLATED_COUNT != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TITLE="Untranslated strings"
+          BODY="$(cat untranslated.md)"
+          EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -78,7 +96,6 @@ jobs:
           ls -lh release_assets
           {
             echo "Personal fork build with optimized Japanese localization (values-ja). Signed with the fork signing key; cannot update over the upstream signed build."
-            echo "Untranslated strings: ${UNTRANSLATED_COUNT:-unknown} (shown in English fallback)"
             echo
             echo "Upstream release: https://github.com/vivizzz007/vivi-music/releases/tag/v${VERSION}"
             echo
