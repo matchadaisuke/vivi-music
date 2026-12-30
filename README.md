@@ -1,3 +1,5 @@
+> **Personal fork with optimized Japanese localization.** This fork of [vivizzz007/vivi-music](https://github.com/vivizzz007/vivi-music) contains Japanese resources (`values-ja`) optimized to match YouTube Music's Japanese terminology, plus workflows that sync upstream release tags and publish signed APKs. Upstream repository: https://github.com/vivizzz007/vivi-music
+
 <div align="center">
   <a href="https://vivimusic.mkmdevilmi.workers.dev/">
     <img src="assets/Banner/NEW%20BANNER%201.png" alt="VIVI Music — Free & Open Source Material 3 Expressive Music Player" width="100%" />
