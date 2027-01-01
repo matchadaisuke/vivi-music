@@ -884,7 +884,7 @@ fun HomeScreen(
                                     contentPadding = PaddingValues(horizontal = 24.dp)
                                 ) {
                                     Text(
-                                        text = "${WrappedConstants.YEAR} WRAPPED",
+                                        text = stringResource(R.string.wrapped_card_title, WrappedConstants.YEAR),
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.Bold,
                                         fontFamily = OutfitFontFamily,
