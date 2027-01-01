@@ -22,7 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.painterResource; import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.mediarouter.media.MediaRouter
@@ -55,7 +55,7 @@ fun CastPickerSheet(
             )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = if (currentlyConnectedRoute != null) "Casting" else "Cast to",
+                text = if (currentlyConnectedRoute != null) stringResource(R.string.cast_casting) else stringResource(R.string.cast_to),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -74,7 +74,7 @@ fun CastPickerSheet(
                 )
                 Spacer(modifier = Modifier.width(16.dp))
                 Text(
-                    text = "Connecting...",
+                    text = stringResource(R.string.cast_connecting_label),
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
@@ -101,13 +101,13 @@ fun CastPickerSheet(
                         fontWeight = FontWeight.Medium
                     )
                     Text(
-                        text = "Connected",
+                        text = stringResource(R.string.cast_connected_label),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
                 Text(
-                    text = "Disconnect",
+                    text = stringResource(R.string.cast_disconnect),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.error
                 )
@@ -128,13 +128,13 @@ fun CastPickerSheet(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "No Cast devices found",
+                    text = stringResource(R.string.cast_no_devices),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Make sure your device is on the same Wi-Fi network",
+                    text = stringResource(R.string.cast_same_wifi),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                 )
