@@ -1417,4 +1417,9 @@
     <string name="video_quality_auto_desc">ネットワークに応じて自動調整します</string>
     <string name="video_streaming_beta_info">動画ストリーミングはベータ版です。一部のトラックでは、YouTubeが一致する動画を提供していない場合、曲のストリームに戻ったり、利用できないと表示されたりすることがあります。</string>
     <string name="covers_and_remixes">カバーとリミックス</string>
+    <string name="choose_avatar">アバターを選択</string>
+    <string name="cache_songs">曲をキャッシュ</string>
+    <string name="selection">選択</string>
+    <string name="support_vivi_music">ViviMusicを支援 ⭐</string>
+    <string name="thank_you">ありがとうございます！</string>
 </resources>
