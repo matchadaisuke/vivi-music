@@ -629,7 +629,7 @@ class MainActivity : ComponentActivity() {
         ) {
             if (isSetupCompleted && lastSeenStarPromptVersion.isNotEmpty() && lastSeenStarPromptVersion != currentVersion && !hasStarredRepo && !isStarred) {
                 ActionPromptDialog(
-                    title = "Support ViviMusic \u2B50",
+                    title = getString(R.string.support_vivi_music),
                     onDismiss = { setLastSeenStarPromptVersion(currentVersion) },
                     onConfirm = {
                         setLastSeenStarPromptVersion(currentVersion)
@@ -662,7 +662,7 @@ class MainActivity : ComponentActivity() {
 
             if (isSetupCompleted && showThankYouDialog) {
                 ActionPromptDialog(
-                    title = "Thank You!",
+                    title = getString(R.string.thank_you),
                     onDismiss = { gitHubViewModel.dismissThankYouDialog() },
                     onConfirm = { gitHubViewModel.dismissThankYouDialog() },
                     content = {
