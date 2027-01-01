@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="explore">探索</string>
+    <string name="wrapped_card_title">%1$d年 まとめ</string> <string name="video_badge">動画</string> <string name="live_badge">ライブ</string> <string name="lyrics_from">歌詞提供: %1$s</string> <string name="cast_connecting">%1$s に接続中...</string> <string name="cast_connected">%1$s に接続済み</string> <string name="cast_not_available">このデバイスではキャストを利用できません。</string> <string name="cast_disconnect">切断</string> <string name="cast_stop_casting">キャストを停止</string> <string name="playback_error_code">コード: %1$s (%2$d)</string> <string name="age_restricted_playback_error">年齢制限のある曲はこのアプリでは再生できません。修正に取り組んでいます。</string> <string name="selection_queue_title">選択項目</string> <string name="explore">探索</string>
     <string name="tab_explore">探索</string>
     <string name="tab_Suggestions">おすすめ</string>
     <string name="tab_album">アルバム</string>
@@ -994,9 +994,9 @@
     <string name="discord_activity_name_description">アクティビティのカスタム名（空欄の場合はデフォルトを使用）</string>
     <string name="discord_advanced_mode">詳細モード</string>
     <string name="discord_advanced_mode_description">リッチプレゼンスのカスタマイズ項目を追加で表示します</string>
-    <string name="speed_dial">スピードダイヤル</string>
-    <string name="pin_to_speed_dial">スピードダイヤルに固定</string>
-    <string name="unpin_from_speed_dial">スピードダイヤルの固定を解除</string>
+    <string name="speed_dial">クイックアクセス</string>
+    <string name="pin_to_speed_dial">クイックアクセスに固定</string>
+    <string name="unpin_from_speed_dial">クイックアクセスの固定を解除</string>
     <string name="randomize_home_order">ホーム画面の並び順をランダムにする</string>
     <string name="randomize_home_order_desc">優先度の重み付けに基づいて、ホーム画面のセクションをランダムに並べ替えます</string>
 
