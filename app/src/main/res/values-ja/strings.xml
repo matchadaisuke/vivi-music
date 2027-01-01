@@ -27,7 +27,7 @@
     <string name="account">アカウント</string>
     <string name="quick_picks">クイックピック</string>
     <string name="quick_picks_empty">曲を聴くとクイックピックが生成されます</string>
-    <string name="forgotten_favorites">最近聴いていないお気に入り</string>
+    <string name="forgotten_favorites">しばらく聴いていないお気に入り</string>
     <string name="keep_listening">もう一度聴く</string>
     <string name="your_youtube_playlists">YouTubeのプレイリスト</string>
     <string name="similar_to">似ているかも</string>
@@ -85,11 +85,11 @@
     <string name="playlist_is_empty">プレイリストは空です</string>
     <string name="remove_download_playlist_confirm">プレイリスト「%s」の曲のダウンロードをすべて削除しますか？</string>
     <string name="delete_playlist_confirm">プレイリスト「%s」を削除しますか？</string>
-    <string name="you_might_also_like">関連するプレイリスト</string>
+    <string name="you_might_also_like">関連プレイリスト</string>
 
     <!-- Button -->
     <string name="retry">再試行</string>
-    <string name="radio">ラジオ</string>
+    <string name="radio">ミックスリスト</string>
     <string name="shuffle">シャッフル</string>
     <string name="shuffle_content_desc">シャッフル</string>
     <string name="shuffle_label">シャッフル</string>
@@ -98,12 +98,12 @@
     <!-- Menu -->
     <string name="details">詳細</string>
     <string name="edit">編集</string>
-    <string name="start_radio">ラジオを開始</string>
+    <string name="start_radio">ミックスリストを開始</string>
     <string name="apple_mini_player_design">Apple風ミニプレーヤー</string>
     <string name="classic_mini_player">クラシックなミニプレーヤー</string>
     <string name="play">再生</string>
     <string name="pause">一時停止</string>
-    <string name="play_next">次の曲として再生</string>
+    <string name="play_next">次に再生</string>
     <string name="add_to_queue">キューに追加</string>
     <string name="add_to_library">ライブラリに追加</string>
     <string name="add_all_to_library">すべてをライブラリに追加</string>
@@ -116,7 +116,7 @@
     <string name="remove_download">ダウンロードを削除</string>
     <string name="import_playlist">プレイリストをインポート</string>
     <string name="add_to_playlist">プレイリストに追加</string>
-    <string name="start_an_radio">ラジオ</string>
+    <string name="start_an_radio">ミックスリスト</string>
     <string name="add_to_an_playlist">追加</string>
     <string name="view_artist">アーティストを表示</string>
     <string name="view_album">アルバムを表示</string>
@@ -132,7 +132,7 @@
     <string name="search_online">オンラインで検索</string>
     <string name="search_listen_history">続きを聴く</string>
     <string name="action_sync">同期</string>
-    <string name="advanced">高度な設定</string>
+    <string name="advanced">詳細設定</string>
     <string name="tempo_and_pitch">テンポとピッチ</string>
 
     <!-- Sort menu -->
@@ -185,7 +185,7 @@
     <string name="skip_duplicates">重複をスキップ</string>
     <string name="add_anyway">そのまま追加</string>
     <string name="duplicates_description_single">この曲はすでにプレイリストにあります</string>
-    <string name="duplicates_description_multiple">%d曲はすでにプレイリストにあります</string>
+    <string name="duplicates_description_multiple">%d曲がすでにプレイリストにあります</string>
 
     <!-- Noun -->
     <plurals name="n_song">
@@ -237,9 +237,9 @@
     <string name="action_like_all">すべてを高評価</string>
     <string name="action_remove_like">高評価を取り消す</string>
     <string name="action_remove_like_all">すべての高評価を取り消す</string>
-    <string name="action_shuffle_on">シャッフル ON</string>
-    <string name="action_shuffle_off">シャッフル OFF</string>
-    <string name="repeat_mode_off">リピートモード OFF</string>
+    <string name="action_shuffle_on">シャッフル オン</string>
+    <string name="action_shuffle_off">シャッフル オフ</string>
+    <string name="repeat_mode_off">リピート オフ</string>
     <string name="repeat_mode_one">現在の曲をリピート</string>
     <string name="repeat_mode_all">キューをリピート</string>
 
@@ -293,8 +293,8 @@
     <string name="not_logged_in">ログインしていません</string>
     <string name="login_failed">ログインに失敗しました</string>
 
-    <string name="content_language">コンテンツのデフォルト言語</string>
-    <string name="content_country">コンテンツのデフォルトの国</string>
+    <string name="content_language">デフォルトのコンテンツ言語</string>
+    <string name="content_country">デフォルトのコンテンツの国・地域</string>
     <string name="system_default">システムに従う</string>
     <string name="enable_proxy">プロキシを有効にする</string>
     <string name="proxy_type">プロキシの種類</string>
@@ -334,7 +334,7 @@
     <string name="clear_image_cache">画像キャッシュを消去</string>
     <string name="max_song_cache_size">曲キャッシュの最大サイズ</string>
     <string name="clear_song_cache">曲キャッシュを消去</string>
-    <string name="size_used">%s使用中</string>
+    <string name="size_used">%s 使用中</string>
 
     <string name="clear_downloaded_updates">ダウンロード済みのアップデートを削除</string>
     <string name="clear_downloaded_updates_desc">ダウンロードしたAPKファイルを削除します</string>
@@ -373,7 +373,7 @@
     <string name="preview">プレビュー</string>
     <string name="enable_discord_rpc">リッチプレゼンスを有効にする</string>
 
-    <string name="about">このアプリについて</string>
+    <string name="about">アプリについて</string>
     <string name="app_version">アプリのバージョン</string>
 
     <string name="new_version_available">新しいバージョンがあります</string>
@@ -423,7 +423,7 @@
     <string name="weekly_backup_desc">毎週バックグラウンドでデータを自動的にバックアップします。</string>
     <string name="backup_before_update">アップデート前にバックアップ</string>
     <string name="backup_before_update_desc">アプリのアップデートをダウンロードする前に、データを自動的にバックアップします。</string>
-    <string name="stored_backups">保存されたバックアップ</string>
+    <string name="stored_backups">保存済みのバックアップ</string>
     <string name="no_stored_backups">自動バックアップはまだ保存されていません。</string>
     <string name="backup_type_weekly">毎週のバックアップ</string>
     <string name="backup_type_before_update">アップデート前</string>
