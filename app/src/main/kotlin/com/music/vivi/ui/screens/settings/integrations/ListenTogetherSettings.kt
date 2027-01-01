@@ -6,6 +6,8 @@
 package com.music.vivi.ui.screens.settings.integrations
 
 import android.widget.Toast
+import androidx.compose.ui.res.stringResource
+import com.music.vivi.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -358,7 +360,7 @@ fun ListenTogetherSettings(
         com.music.vivi.ui.component.AvatarBottomSheet(
             avatarOptions = avatarOptions,
             selectedAvatarIndex = avatarIndex,
-            title = "Choose Avatar",
+            title = stringResource(R.string.choose_avatar),
             onAvatarSelected = { index ->
                 avatarIndex = index
                 showAvatarPicker = false
