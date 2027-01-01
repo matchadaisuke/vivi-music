@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wrapped_card_title">%1$d年 まとめ</string> <string name="video_badge">動画</string> <string name="live_badge">ライブ</string> <string name="lyrics_from">歌詞提供: %1$s</string> <string name="cast_connecting">%1$s に接続中...</string> <string name="cast_connected">%1$s に接続済み</string> <string name="cast_not_available">このデバイスではキャストを利用できません。</string> <string name="cast_disconnect">切断</string> <string name="cast_stop_casting">キャストを停止</string> <string name="playback_error_code">コード: %1$s (%2$d)</string> <string name="age_restricted_playback_error">年齢制限のある曲はこのアプリでは再生できません。修正に取り組んでいます。</string> <string name="selection_queue_title">選択項目</string> <string name="explore">探索</string>
+    <string name="cast_casting">キャスト中</string> <string name="cast_to">キャスト先</string> <string name="cast_connecting_label">接続中...</string> <string name="cast_connected_label">接続済み</string> <string name="cast_no_devices">Cast デバイスが見つかりません</string> <string name="cast_same_wifi">デバイスが同じ Wi-Fi ネットワークに接続されていることを確認してください</string> <string name="wrapped_card_title">%1$d年 まとめ</string> <string name="video_badge">動画</string> <string name="live_badge">ライブ</string> <string name="lyrics_from">歌詞提供: %1$s</string> <string name="cast_connecting">%1$s に接続中...</string> <string name="cast_connected">%1$s に接続済み</string> <string name="cast_not_available">このデバイスではキャストを利用できません。</string> <string name="cast_disconnect">切断</string> <string name="cast_stop_casting">キャストを停止</string> <string name="playback_error_code">コード: %1$s (%2$d)</string> <string name="age_restricted_playback_error">年齢制限のある曲はこのアプリでは再生できません。修正に取り組んでいます。</string> <string name="selection_queue_title">選択項目</string> <string name="explore">探索</string>
     <string name="tab_explore">探索</string>
     <string name="tab_Suggestions">おすすめ</string>
     <string name="tab_album">アルバム</string>
@@ -261,7 +261,7 @@
     <string name="remove_custom_image">カスタム画像を削除</string>
 
     <!-- General -->
-    <string name="general">一般</string>
+    <string name="general">全般</string>
     <string name="proxy">プロキシ</string>
     <string name="default_lib_chips">デフォルトのライブラリチップを変更</string>
     <string name="set_quick_picks">クイックピックを設定</string>
@@ -1189,7 +1189,7 @@
     <string name="give_feedback">フィードバックを送信</string>
     <string name="account_services">アカウントサービス</string>
     <string name="individual_category_sync">カテゴリごとの同期</string>
-    <string name="account_settings_tab_general">一般</string>
+    <string name="account_settings_tab_general">全般</string>
     <string name="account_settings_tab_appearance">外観</string>
     <string name="account_settings_tab_data">データとプライバシー</string>
     <string name="account_settings_tab_about">アプリについて</string>
