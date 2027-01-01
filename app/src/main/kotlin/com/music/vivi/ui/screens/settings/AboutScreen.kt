@@ -372,7 +372,7 @@ private fun SupportDialog(
 ) {
     DialogBasic(
         show = true,
-        title = "Donate",
+        title = stringResource(R.string.donate),
         dismissText = stringResource(android.R.string.cancel),
         showOnlyDismissAction = true,
         onDismiss = onDismiss
