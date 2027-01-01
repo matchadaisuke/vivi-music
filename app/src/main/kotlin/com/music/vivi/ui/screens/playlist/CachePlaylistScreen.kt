@@ -6,7 +6,6 @@
 package com.music.vivi.ui.screens.playlist
 
 import android.content.res.Configuration
-import androidx.compose.ui.res.stringResource
 import com.music.vivi.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -75,7 +74,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
@@ -322,7 +320,7 @@ fun CachePlaylistScreen(
                                             } else {
                                                 playerConnection.playQueue(
                                                     ListQueue(
-                                                        title = stringResource(R.string.cache_songs),
+                                                        title = context.getString(R.string.cache_songs),
                                                         items = cachedSongs.map { it.toMediaItem() },
                                                         startIndex = cachedSongs.indexOfFirst { it.id == song.id }
                                                     )
@@ -472,7 +470,7 @@ fun CachePlaylistScreen(
                                     } else {
                                         playerConnection.playQueue(
                                             ListQueue(
-                                                title = stringResource(R.string.cache_songs),
+                                                title = context.getString(R.string.cache_songs),
                                                 items = cachedSongs.map { it.toMediaItem() },
                                                 startIndex = cachedSongs.indexOfFirst { it.id == song.id }
                                             )
