@@ -339,7 +339,7 @@
     <string name="clear_downloaded_updates">ダウンロード済みのアップデートを削除</string>
     <string name="clear_downloaded_updates_desc">ダウンロードしたAPKファイルを削除します</string>
 
-    <string name="privacy">プライバシー</string>
+    <string name="privacy">プライバシーとデータ</string>
     <string name="listen_history">再生履歴</string>
     <string name="pause_listen_history">再生履歴の記録を一時停止</string>
     <string name="clear_listen_history">再生履歴を消去</string>
