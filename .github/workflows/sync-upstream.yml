@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: sync-upstream
@@ -41,12 +42,81 @@ jobs:
           fi
           PRE="$(git rev-parse HEAD)"
           git fetch upstream "refs/tags/${LATEST_TAG}:refs/tags/upstream-${LATEST_TAG}"
-          git merge -X ours --no-edit "upstream-${LATEST_TAG}" || true
+          # Detect stale translations: English changed upstream, Japanese unchanged.
+          python3 - "$PRE" "upstream-${LATEST_TAG}" <<'PY'
+          import subprocess, sys, xml.etree.ElementTree as ET
+          pre, tag = sys.argv[1], sys.argv[2]
+          def strings(ref, path):
+              try:
+                  data = subprocess.check_output(["git", "show", f"{ref}:{path}"], text=True)
+              except subprocess.CalledProcessError:
+                  return {}
+              return {e.get("name"): "".join(e.itertext()) for e in ET.fromstring(data)}
+          stale = []
+          for fn in ["strings.xml", "updater_strings.xml", "vivi_strings.xml"]:
+              old_en = strings(pre, f"app/src/main/res/values/{fn}")
+              new_en = strings(tag, f"app/src/main/res/values/{fn}")
+              ja = strings(pre, f"app/src/main/res/values-ja/{fn}")
+              for k in sorted(new_en):
+                  if k in old_en and old_en[k] != new_en[k] and k in ja:
+                      stale.append(f"- {fn}: `{k}`")
+          with open("stale.md", "w") as f:
+              f.write("## Stale Japanese translations\n")
+              f.write(f"English source changed in {tag}; Japanese may be outdated. Total: {len(stale)}\n\n")
+              f.write("\n".join(stale) + "\n")
+          print(f"Stale translations: {len(stale)}")
+          PY
+          if grep -qv "Total: 0" stale.md; then
+            TITLE="Stale Japanese translations"
+            EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+            if [ -n "$EXISTING" ]; then gh issue edit "$EXISTING" --body-file stale.md; else gh issue create --title "$TITLE" --body-file stale.md; fi
+          fi
+          rm -f stale.md
+          # Merge: upstream wins by default; only Japanese resources and workflows keep fork versions.
+          git merge --no-edit "upstream-${LATEST_TAG}" || true
           if git ls-files -u | grep -q .; then
-            git checkout --ours -- .
-            git add -A
+            git ls-files -u | awk '{print $4}' | sort -u > /tmp/conflicts.txt
+            echo "Conflicts:"; cat /tmp/conflicts.txt
+            while IFS= read -r f; do
+              case "$f" in
+                app/src/main/res/values-ja/*|.github/workflows/*) git checkout --ours -- "$f" ;;
+                *) git checkout --theirs -- "$f" ;;
+              esac
+              git add -- "$f"
+            done < /tmp/conflicts.txt
           fi
           git checkout "$PRE" -- app/src/main/res/values-ja .github/workflows || true
+          # Re-add fork-only English string keys (resource-ified hardcoded strings) if upstream merge dropped them.
+          python3 - "$PRE" <<'PY'
+          import subprocess, sys, xml.etree.ElementTree as ET, pathlib
+          pre = sys.argv[1]
+          for fn in ["strings.xml", "updater_strings.xml", "vivi_strings.xml"]:
+              path = pathlib.Path(f"app/src/main/res/values/{fn}")
+              try:
+                  old = subprocess.check_output(["git", "show", f"{pre}:app/src/main/res/values/{fn}"], text=True)
+              except subprocess.CalledProcessError:
+                  continue
+              old_map = {e.get("name"): "".join(e.itertext()) for e in ET.fromstring(old)}
+              cur = path.read_text()
+              cur_keys = {e.get("name") for e in ET.fromstring(cur)}
+              missing = [(k, v) for k, v in old_map.items() if k not in cur_keys]
+              # Only re-add keys that Japanese resources also have (fork-added keys).
+              ja_path = pathlib.Path(f"app/src/main/res/values-ja/{fn}")
+              ja_keys = {e.get("name") for e in ET.fromstring(ja_path.read_text())} if ja_path.exists() else set()
+              add = [(k, v) for k, v in missing if k in ja_keys]
+              if add:
+                  ins = "".join(f'    <string name="{k}">{v}</string>\n' for k, v in add)
+                  path.write_text(cur.replace("</resources>", ins + "</resources>"))
+                  print(fn, "re-added", [k for k, _ in add])
+          PY
+          # Warn if upstream reintroduced hardcoded UI strings that the fork resource-ified.
+          if grep -rn 'title = "Covers and remixes"\|Text("Retry")\|Text("Error")\|Text("Cancel")\|Text("Reconnect"' app/src/main --include=*.kt > /tmp/hardcoded.txt; then
+            { echo "## Hardcoded UI strings reintroduced by upstream sync"; echo; cat /tmp/hardcoded.txt; } > hardcoded.md
+            TITLE="Hardcoded UI strings reintroduced"
+            EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+            if [ -n "$EXISTING" ]; then gh issue edit "$EXISTING" --body-file hardcoded.md; else gh issue create --title "$TITLE" --body-file hardcoded.md; fi
+            rm -f hardcoded.md
+          fi
           if ! grep -q "Personal fork with optimized Japanese localization" README.md; then
             { echo '> **Personal fork with optimized Japanese localization.** This fork of [vivizzz007/vivi-music](https://github.com/vivizzz007/vivi-music) contains Japanese resources (`values-ja`) optimized to match YouTube Music'\''s Japanese terminology, plus workflows that sync upstream release tags and publish signed APKs. Upstream repository: https://github.com/vivizzz007/vivi-music'; echo; cat README.md; } > README.tmp
             mv README.tmp README.md
@@ -60,3 +130,13 @@ jobs:
           fi
           gh workflow run build-ja-release.yml --ref main
           echo "Triggered Japanese release build for $LATEST_TAG."
+
+      - name: Record sync failure in an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="Upstream sync failed"
+          BODY="Sync workflow failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ -n "$EXISTING" ]; then gh issue comment "$EXISTING" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi

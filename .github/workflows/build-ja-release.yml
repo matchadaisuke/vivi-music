@@ -29,9 +29,10 @@ jobs:
                   ja = {e.get("name") for e in ET.parse(f"app/src/main/res/values-ja/{fn}").getroot()}
               except FileNotFoundError:
                   ja = set()
-              missing = len(en - ja)
-              total_missing += missing
-              lines.append(f"- {fn}: {missing} untranslated")
+              missing_keys = sorted(en - ja)
+              total_missing += len(missing_keys)
+              lines.append(f"- {fn}: {len(missing_keys)} untranslated")
+              lines += [f"  - `{k}`" for k in missing_keys]
           summary = "\n".join(["## Untranslated strings (English fallback)", f"Total: {total_missing}"] + lines)
           print(summary)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
@@ -107,3 +108,13 @@ jobs:
             --title "VIVI Music Japanese v${VERSION} (${STAMP}, personal fork)" \
             --notes-file release_notes.md
           echo "Released $TAG"
+
+      - name: Record build failure in an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="Japanese release build failed"
+          BODY="Build workflow failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ -n "$EXISTING" ]; then gh issue comment "$EXISTING" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
