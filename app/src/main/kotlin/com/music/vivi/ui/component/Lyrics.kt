@@ -1329,7 +1329,7 @@ fun Lyrics(
                             label = "lyricsProviderOffset"
                         )
                         Text(
-                            text = "Lyrics from ${lyricsEntity?.provider}",
+                            text = stringResource(R.string.lyrics_from, lyricsEntity?.provider ?: ""),
                             fontSize = 12.sp,
                             color = providerTextColor.copy(alpha = if (isInitialLayout) 0f else 0.6f),
                             modifier = Modifier
@@ -1569,7 +1569,7 @@ fun Lyrics(
             if (isLyricsProviderShown) {
                 item {
                     Text(
-                        text = "Lyrics from ${lyricsEntity?.provider}",
+                        text = stringResource(R.string.lyrics_from, lyricsEntity?.provider ?: ""),
                         fontSize = 12.sp,
                         color = providerTextColor.copy(alpha = 0.6f),
                         fontWeight = FontWeight.Medium,
