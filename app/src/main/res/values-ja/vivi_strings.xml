@@ -1277,11 +1277,11 @@
     <string name="setup_btn_apply">適用</string>
     <string name="setup_choose_language">言語を選択</string>
     <string name="setup_choose_language_desc">設定で後から変更できます。</string>
-    <string name="setup_permissions_title">権限</string>
-    <string name="setup_permissions_highlight">必要</string>
-    <string name="setup_permissions_desc">ViviMusicが最新情報をお知らせするために必要です。システム設定でいつでも変更できます。</string>
+    <string name="setup_permissions_title">必要な</string>
+    <string name="setup_permissions_highlight">権限</string>
+    <string name="setup_permissions_desc">最新情報をお知らせするために使います。システム設定でいつでも変更できます。</string>
     <string name="setup_permission_notifications_title">通知</string>
-    <string name="setup_permission_notifications_desc">リリースのお知らせとアプリのニュース。</string>
+    <string name="setup_permission_notifications_desc">リリース情報やアプリのお知らせを受け取ります。</string>
     <string name="setup_permission_install_title">不明なアプリのインストール</string>
     <string name="setup_permission_install_desc">アップデートを直接インストールできるようにします。</string>
     <string name="setup_privacy_title">プライバシーと利用規約</string>
