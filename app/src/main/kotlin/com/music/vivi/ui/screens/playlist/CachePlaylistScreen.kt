@@ -6,7 +6,6 @@
 package com.music.vivi.ui.screens.playlist
 
 import android.content.res.Configuration
-import com.music.vivi.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
