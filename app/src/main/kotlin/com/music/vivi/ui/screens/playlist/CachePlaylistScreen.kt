@@ -6,6 +6,8 @@
 package com.music.vivi.ui.screens.playlist
 
 import android.content.res.Configuration
+import androidx.compose.ui.res.stringResource
+import com.music.vivi.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -320,7 +322,7 @@ fun CachePlaylistScreen(
                                             } else {
                                                 playerConnection.playQueue(
                                                     ListQueue(
-                                                        title = "Cache Songs",
+                                                        title = stringResource(R.string.cache_songs),
                                                         items = cachedSongs.map { it.toMediaItem() },
                                                         startIndex = cachedSongs.indexOfFirst { it.id == song.id }
                                                     )
@@ -470,7 +472,7 @@ fun CachePlaylistScreen(
                                     } else {
                                         playerConnection.playQueue(
                                             ListQueue(
-                                                title = "Cache Songs",
+                                                title = stringResource(R.string.cache_songs),
                                                 items = cachedSongs.map { it.toMediaItem() },
                                                 startIndex = cachedSongs.indexOfFirst { it.id == song.id }
                                             )
