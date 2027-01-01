@@ -942,7 +942,7 @@ fun SetupWizardScreen(
                                             FilledTonalButton(
                                                 onClick = { retryTrigger++ }
                                             ) {
-                                                Text("Retry")
+                                                Text(stringResource(R.string.retry))
                                             }
                                         }
                                     }
