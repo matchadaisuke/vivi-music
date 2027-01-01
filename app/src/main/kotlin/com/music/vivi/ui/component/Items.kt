@@ -1359,7 +1359,7 @@ fun YouTubeGridItem(
                         modifier = Modifier.padding(end = 4.dp)
                     ) {
                         Text(
-                            text = "LIVE",
+                            text = stringResource(R.string.live_badge),
                             color = MaterialTheme.colorScheme.onError,
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
                             fontWeight = FontWeight.Bold,
