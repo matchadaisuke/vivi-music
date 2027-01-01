@@ -25,6 +25,7 @@ import com.music.innertube.models.filterYoutubeShorts
 import com.music.innertube.pages.ExplorePage
 import com.music.innertube.pages.HomePage
 import com.music.innertube.utils.completed
+import com.music.vivi.R
 import com.music.vivi.constants.HideExplicitKey
 import com.music.vivi.constants.HideVideoSongsKey
 import com.music.vivi.constants.HideYoutubeShortsKey
@@ -873,7 +874,7 @@ class HomeViewModel @Inject constructor(
             
             if (combined.isNotEmpty()) {
                 coversAndRemixes.value = HomePage.Section(
-                    title = "Covers and remixes",
+                    title = context.getString(R.string.covers_and_remixes),
                     label = null,
                     thumbnail = null,
                     endpoint = null,
