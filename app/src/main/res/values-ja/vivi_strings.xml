@@ -839,7 +839,7 @@
     <string name="ai_auto_translate_lyrics_desc">曲を切り替えたときに歌詞を自動的に翻訳します</string>
     <string name="ai_translating_lyrics">歌詞を翻訳中…</string>
     <string name="ai_lyrics_translated">歌詞を翻訳しました</string>
-    <string name="ai_provider">プロバイダー</string>
+    <string name="ai_provider">提供元</string>
     <string name="ai_base_url">ベースURL</string>
     <string name="ai_api_key">APIキー</string>
     <string name="ai_model">モデル</string>
