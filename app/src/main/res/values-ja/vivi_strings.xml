@@ -36,7 +36,7 @@
 
     <string name="liked">高く評価した曲</string>
     <string name="offline">ダウンロード済み</string>
-    <string name="my_top">マイトップ</string>
+    <string name="my_top">よく聴いた曲</string>
     <string name="cached_playlist">キャッシュ済み</string>
     <string name="uploaded_playlist">アップロード済み</string>
     <string name="filter_uploaded">アップロード済み</string>
@@ -230,14 +230,14 @@
     <string name="auto_playlists">自動プレイリスト</string>
     <string name="show_liked_playlist">「高く評価した曲」のプレイリストを表示</string>
     <string name="show_downloaded_playlist">「ダウンロード済み」のプレイリストを表示</string>
-    <string name="show_top_playlist">「マイトップ」のプレイリストを表示</string>
+    <string name="show_top_playlist">「よく聴いた曲」のプレイリストを表示</string>
     <string name="show_cached_playlist">「キャッシュ済み」のプレイリストを表示</string>
     <string name="show_uploaded_playlist">「アップロード済み」のプレイリストを表示</string>
     <string name="shuffle_playlist_first">プレイリスト/アルバムを先にシャッフル</string>
     <string name="shuffle_playlist_first_desc">シャッフル再生時、プレイリストやアルバム内の曲をすべて再生したあとに似た曲を再生します</string>
     <string name="prevent_duplicate_tracks_in_queue">キュー内のトラックの重複を防ぐ</string>
     <string name="prevent_duplicate_tracks_in_queue_desc">トラックをキューに追加する際、すでにある場合は前の位置から削除します</string>
-    <string name="show_wrapped_card">Wrappedカードを表示</string>
+    <string name="show_wrapped_card">まとめカードを表示</string>
     <string name="skip_silence_desc">曲の無音の部分を早送りします</string>
     <string name="skip_silence_instant">無音部分をすぐにスキップ</string>
     <string name="skip_silence_instant_desc">無音の部分は早送りせずに自動でスキップします</string>
@@ -330,7 +330,7 @@
     <string name="past_week">過去1週間</string>
     <string name="past_month">過去1か月</string>
     <string name="past_year">過去1年間</string>
-    <string name="top_length">マイトップリストの曲数</string>
+    <string name="top_length">よく聴いた曲リストの曲数</string>
     <string name="history_duration">履歴の保持期間</string>
     <string name="activity_history">再生のまとめ</string>
     <string name="total_listening_time">合計再生時間</string>
@@ -584,17 +584,17 @@
     <string name="wrapped_intro_subtitle">これまでに聴いてきた音楽を振り返りましょう</string>
     <string name="wrapped_intro_button">さあ、始めよう！</string>
     <string name="wrapped_end_thanks">vivimusicで聴いてくれてありがとう！</string>
-    <string name="wrapped_end_create_playlist">Wrappedプレイリストを作成</string>
+    <string name="wrapped_end_create_playlist">まとめプレイリストを作成</string>
     <string name="wrapped_end_creating_playlist">作成中…</string>
     <string name="wrapped_end_playlist_saved">プレイリストを保存しました</string>
     <string name="wrapped_logo_content_description">vivimusicロゴ</string>
     <string name="wrapped_year">2025</string>
-    <string name="wrapped_ready_title">Wrappedの準備ができました！</string>
+    <string name="wrapped_ready_title">まとめの準備ができました！</string>
     <string name="wrapped_ready_subtitle">今年夢中になった音楽を振り返りましょう。</string>
     <string name="wrapped_thank_you">聴いてくれてありがとう</string>
     <string name="wrapped_special_thanks">vivimusicを制作したVividhに特別な感謝を</string>
-    <string name="wrapped_close">Wrappedを閉じる</string>
-    <string name="wrapped_playlist_title">あなたの%s Wrapped</string>
+    <string name="wrapped_close">まとめを閉じる</string>
+    <string name="wrapped_playlist_title">あなたの%s まとめ</string>
     <string name="wrapped_create_playlist">プレイリストを作成</string>
     <string name="wrapped_playlist_saved">プレイリストを保存しました</string>
     <string name="wrapped_share_card">カードを共有</string>
@@ -1171,7 +1171,7 @@
     <string name="skip">スキップ</string>
 
     <!-- Data Saver -->
-    <string name="data_saver">データセーバー</string>
+    <string name="data_saver">データの節約</string>
     <string name="data_saver_desc">キャンバスと背景動画をオフにし、低画質の画像を読み込んでデータ通信量とバッテリーを節約します</string>
     <string name="data_saver_turns_off_header">有効時にオフになるもの</string>
     <string name="data_saver_player_canvas">プレーヤーのキャンバスアニメーション</string>
