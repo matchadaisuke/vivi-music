@@ -1002,7 +1002,7 @@
 
     <!-- Daily Discover -->
     <string name="daily_discover_sounds_like">%1$sに似た曲</string>
-    <string name="your_daily_discover">今日のおすすめ</string>
+    <string name="your_daily_discover">毎日のおすすめ</string>
     <string name="daily_discover_because_you_listen_to">%1$sを聴いているあなたへ</string>
     <string name="daily_discover_similar_to">%1$sに似たおすすめ</string>
     <string name="daily_discover_based_on">%1$sをもとにしたおすすめ</string>
