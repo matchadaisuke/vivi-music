@@ -36,7 +36,7 @@
 
     <string name="liked">高く評価した曲</string>
     <string name="offline">ダウンロード済み</string>
-    <string name="my_top">よく聴いた曲</string>
+    <string name="my_top">トップソング</string>
     <string name="cached_playlist">キャッシュ済み</string>
     <string name="uploaded_playlist">アップロード済み</string>
     <string name="filter_uploaded">アップロード済み</string>
@@ -230,7 +230,7 @@
     <string name="auto_playlists">自動プレイリスト</string>
     <string name="show_liked_playlist">「高く評価した曲」のプレイリストを表示</string>
     <string name="show_downloaded_playlist">「ダウンロード済み」のプレイリストを表示</string>
-    <string name="show_top_playlist">「よく聴いた曲」のプレイリストを表示</string>
+    <string name="show_top_playlist">「トップソング」のプレイリストを表示</string>
     <string name="show_cached_playlist">「キャッシュ済み」のプレイリストを表示</string>
     <string name="show_uploaded_playlist">「アップロード済み」のプレイリストを表示</string>
     <string name="shuffle_playlist_first">プレイリスト/アルバムを先にシャッフル</string>
@@ -330,7 +330,7 @@
     <string name="past_week">過去1週間</string>
     <string name="past_month">過去1か月</string>
     <string name="past_year">過去1年間</string>
-    <string name="top_length">よく聴いた曲リストの曲数</string>
+    <string name="top_length">トップソングの曲数</string>
     <string name="history_duration">履歴の保持期間</string>
     <string name="activity_history">再生のまとめ</string>
     <string name="total_listening_time">合計再生時間</string>
