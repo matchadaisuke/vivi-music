@@ -15,7 +15,7 @@
     <string name="unknown_item_type">不明な項目の種類</string>
     <string name="loading_charts">チャートを読み込み中…</string>
     <string name="retry_button">再試行</string>
-    <string name="album_cover_desc">アルバムカバー</string>
+    <string name="album_cover_desc">ジャケット</string>
     <string name="top_music_videos">人気のミュージックビデオ</string>
     <string name="trending">急上昇</string>
     <string name="trending_billboard">Billboard Hot 100</string>
@@ -100,7 +100,7 @@
     <string name="minimum_volume">最小音量</string>
     <string name="maximum_volume">最大音量</string>
     <string name="hide_player_thumbnail">プレーヤーにサムネイルを表示しない</string>
-    <string name="hide_player_thumbnail_desc">プレーヤーのアルバムアートワークをアプリのロゴに置き換えます</string>
+    <string name="hide_player_thumbnail_desc">プレーヤーのジャケットをアプリのロゴに置き換えます</string>
     <string name="hide_player_status_bar">プレーヤーでステータスバーを非表示</string>
     <string name="hide_player_status_bar_desc">全画面プレーヤーを開いている間、Androidのステータスバーを非表示にします</string>
     <string name="show_player_thumbnail_shadow">プレーヤーのサムネイルの影</string>
@@ -109,11 +109,11 @@
     <string name="player_thumbnail_shadow_depth_desc">プレーヤーのサムネイルの影の強さと距離を調整します</string>
     <string name="thumbnail_corner_radius">サムネイルの角の丸み</string>
     <string name="thumbnail_corner_radius_desc">サムネイルの角の丸みを調整します</string>
-    <string name="crop_album_art">アルバムアートを切り抜く</string>
+    <string name="crop_album_art">ジャケットを切り抜く</string>
     <string name="crop_album_art_desc">動画のサムネイルを切り抜いて正方形の比率にします</string>
     <string name="vivimusic_canvas">モーションアートワーク</string>
     <string name="use_canvas">モーションアートワークを使用</string>
-    <string name="vivimusic_canvas_desc">現在の曲に利用可能な場合、プレーヤーの静止したアルバムアートワークをループ再生されるアニメーション動画に置き換えます</string>
+    <string name="vivimusic_canvas_desc">現在の曲に利用可能な場合、プレーヤーの静止したジャケットをループ再生されるアニメーション動画に置き換えます</string>
     <string name="canvas_source">モーションアートワークの取得元</string>
     <string name="canvas_source_auto">自動</string>
     <string name="canvas_source_auto_desc">まずApple Musicを試し、次にViviMusic、Tidalの順にフォールバックします。現在の曲に最も合うものを自動で選びます。</string>
@@ -557,7 +557,7 @@
     <string name="lyrics_animation_metro">MetroLyrics</string>
     <string name="lyrics_text_size">歌詞のテキストサイズ</string>
     <string name="lyrics_line_spacing">歌詞の行間</string>
-    <string name="album_art_for">%sのアルバムアート</string>
+    <string name="album_art_for">%sのジャケット</string>
     <string name="wrapped_total_albums_title">これまでに再生した</string>
     <string name="wrapped_total_albums_subtitle">種類のアルバム</string>
     <string name="wrapped_top_album_title">最も聴いたアルバムは</string>
@@ -570,7 +570,7 @@
     <string name="wrapped_artist_image_content_description">アーティスト画像</string>
     <string name="wrapped_artist_listening_time">%d分</string>
     <string name="wrapped_top_5_songs_title">今年の\nトップソング</string>
-    <string name="wrapped_top_song_album_art_content_description">アルバムアート</string>
+    <string name="wrapped_top_song_album_art_content_description">ジャケット</string>
     <string name="wrapped_top_artist_title">今年のトップアーティストは</string>
     <string name="wrapped_top_artist_image_content_description">トップアーティスト画像</string>
     <string name="wrapped_top_artist_listening_time">合計%d分再生しました</string>
@@ -685,7 +685,7 @@
     <string name="error_copy_hint">エラー情報をコピーして、開発者が問題を特定できるようにします</string>
 
     <!-- Widget strings -->
-    <string name="album_art">アルバムアート</string>
+    <string name="album_art">ジャケット</string>
     <string name="no_song_playing">再生中の曲はありません</string>
     <string name="tap_to_open">タップしてvivimusicを開く</string>
     <string name="previous">前へ</string>
